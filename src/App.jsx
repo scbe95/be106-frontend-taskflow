@@ -1,0 +1,46 @@
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { AuthProvider, useAuth } from "./auth/AuthContext";
+import LoginPage from "./auth/LoginPage";
+import TasksListPage from "./tasks/TasksListPage";
+import NewTaskPage from "./tasks/NewTaskPage";
+import TaskDetailPage from "./tasks/TaskDetailPage";
+import EditTaskPage from "./tasks/EditTaskPage";
+import NotFoundPage from "./NotFoundPage";
+import RegisterPage from "./auth/RegisterPage";
+import ProfilePage from "./auth/ProfilePage";
+
+function ProtectedRoute() {
+  const { token, isChecking } = useAuth();
+
+  if (isChecking) {
+    return <div>Checking session...</div>;
+  }
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <Outlet />;
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<Navigate to="/tasks" replace />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/tasks" element={<TasksListPage />} />
+          <Route path="/tasks/:id" element={<TaskDetailPage />} />
+          <Route path="/tasks/:id/edit" element={<EditTaskPage />} />
+          <Route path="/tasks/new" element={<NewTaskPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
+        <Route path="*" element={<div>Not found</div>} />
+      </Routes>
+    </AuthProvider>
+  );
+}
+
+export default App;
