@@ -14,7 +14,12 @@ function ProtectedRoute() {
   const { token, isChecking } = useAuth();
 
   if (isChecking) {
-    return <div>Checking session...</div>;
+    return (
+      <div className="app-loading" role="status" aria-live="polite">
+        <div className="loader-dot" />
+        <p>Warming up Taskflow Llama…</p>
+      </div>
+    );
   }
 
   if (!token) {

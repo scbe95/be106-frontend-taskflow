@@ -55,7 +55,12 @@ function TasksListPage() {
   }, [token, page]);
 
   if (isLoading) {
-    return <div>Loading tasks...</div>;
+    return (
+      <div className="tasks-loading" role="status" aria-live="polite">
+        <div className="loader-dot" />
+        <p>Loading your tasks…</p>
+      </div>
+    );
   }
 
   if (error) {
