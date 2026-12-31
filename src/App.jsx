@@ -8,6 +8,7 @@ import EditTaskPage from "./tasks/EditTaskPage";
 import NotFoundPage from "./NotFoundPage";
 import RegisterPage from "./auth/RegisterPage";
 import ProfilePage from "./auth/ProfilePage";
+import "./App.css";
 
 function ProtectedRoute() {
   const { token, isChecking } = useAuth();
@@ -26,8 +27,14 @@ function ProtectedRoute() {
 function App() {
   return (
     <AuthProvider>
-      <Routes>
-        <Route path="/" element={<Navigate to="/tasks" replace />} />
+      <div className="app-root">
+        <div className="app-shell">
+          <div className="app-brand">
+            <span className="app-logo">🦙</span>
+            <span className="app-title">Taskflow Llama</span>
+          </div>
+          <Routes>
+            <Route path="/" element={<Navigate to="/tasks" replace />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route element={<ProtectedRoute />}>
@@ -37,8 +44,13 @@ function App() {
           <Route path="/tasks/new" element={<NewTaskPage />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
-        <Route path="*" element={<div>Not found</div>} />
-      </Routes>
+            <Route path="*" element={<div>Not found</div>} />
+          </Routes>
+          <footer className="app-footer">
+            <small>organized with care by Taskflow Llama 🦙</small>
+          </footer>
+        </div>
+      </div>
     </AuthProvider>
   );
 }
