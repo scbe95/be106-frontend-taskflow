@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet, Link } from "react-router-dom";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import LoginPage from "./auth/LoginPage";
 import TasksListPage from "./tasks/TasksListPage";
@@ -29,6 +29,21 @@ function ProtectedRoute() {
   return <Outlet />;
 }
 
+function HomePage() {
+  return (
+    <div className="home-page">
+      <h1>Taskflow Llama</h1>
+      <p>Manage your tasks with a friendly llama-powered workflow.</p>
+      <nav className="home-nav">
+        <Link to="/register" className="home-link">Register</Link>
+        <Link to="/login" className="home-link">Login</Link>
+        <Link to="/tasks" className="home-link">Tasks</Link>
+        <Link to="/profile" className="home-link">Profile</Link>
+      </nav>
+    </div>
+  );
+}
+
 function App() {
   return (
     <AuthProvider>
@@ -39,16 +54,16 @@ function App() {
             <span className="app-title">Taskflow Llama</span>
           </div>
           <Routes>
-            <Route path="/" element={<Navigate to="/tasks" replace />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route element={<ProtectedRoute />}>
-          <Route path="/tasks" element={<TasksListPage />} />
-          <Route path="/tasks/:id" element={<TaskDetailPage />} />
-          <Route path="/tasks/:id/edit" element={<EditTaskPage />} />
-          <Route path="/tasks/new" element={<NewTaskPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-        </Route>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/tasks" element={<TasksListPage />} />
+              <Route path="/tasks/:id" element={<TaskDetailPage />} />
+              <Route path="/tasks/:id/edit" element={<EditTaskPage />} />
+              <Route path="/tasks/new" element={<NewTaskPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+            </Route>
             <Route path="*" element={<div>Not found</div>} />
           </Routes>
           <footer className="app-footer">
